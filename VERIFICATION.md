@@ -1,11 +1,28 @@
 # VerifyScript case study
 
-This branch checks nodemon with the VerifyScript CLI. From the root of this checkout, run
+From the root of this checkout, run the VerifyScript CLI.
 
 ```sh
-vsc check --isolated lib/cli/parse.js lib/config/command.js lib/cli/index.js
+vsc check --isolated --safe-integer lib/cli/parse.js lib/config/command.js lib/cli/index.js lib/config/exec.js lib/monitor/match.js lib/monitor/run.js lib/utils/index.js
 ```
 
-The study covers `secondsToMillis`, `scriptIndex`, `leadingCharacter`, `endsQuote`. Read each contract for its input assumptions. Checks apply to these helpers in isolation. They do not establish that every caller satisfies those assumptions.
+The checks cover fourteen helpers extracted from command construction, CLI parsing, extension selection, watcher rules and process launch. In compareRules, adding `@ensures implies(a === b && r === 0, result === 0)` produces a counterexample for two identical ignore rules.
 
-The study extracts token, delay and argument positioning logic into named helpers.
+Each proof assumes its declared input types and preconditions. The CLI checks these helpers independently of their callers.
+
+## Checked functions
+
+- `lib/cli/index.js#endsQuote`
+- `lib/cli/index.js#leadingCharacter`
+- `lib/cli/parse.js#secondsToMillis`
+- `lib/config/command.js#scriptIndex`
+- `lib/config/exec.js#coffeeExtensions`
+- `lib/config/exec.js#defaultExtensions`
+- `lib/config/exec.js#substitutedFilename`
+- `lib/config/exec.js#useCoffee`
+- `lib/monitor/match.js#compareRules`
+- `lib/monitor/match.js#completeGlob`
+- `lib/monitor/match.js#directoryGlob`
+- `lib/monitor/match.js#extensionGlob`
+- `lib/monitor/run.js#canFork`
+- `lib/utils/index.js#plainArgument`
