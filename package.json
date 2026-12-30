@@ -30,6 +30,8 @@
   "types": "./index.d.ts",
   "main": "./lib/nodemon",
   "scripts": {
+    "vsc": "vsc",
+    "verify": "vsc",
     "commitmsg": "commitlint -e",
     "coverage": "istanbul cover _mocha -- --timeout 30000 --ui bdd --reporter list test/**/*.test.js",
     "lint": "eslint lib/**/*.js",
@@ -53,7 +55,8 @@
     "nyc": "^15.1.0",
     "proxyquire": "^1.8.0",
     "semantic-release": "^25.0.0",
-    "should": "~4.0.0"
+    "should": "~4.0.0",
+    "verifyscript": "0.0.24"
   },
   "dependencies": {
     "chokidar": "^3.5.2",
