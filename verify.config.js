@@ -9,5 +9,6 @@ module.exports = {
     'lib/monitor/match.js',
     'lib/monitor/run.js',
     'lib/utils/index.js',
+    'lib/utils/merge.js',
   ],
 };
