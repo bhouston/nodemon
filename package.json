@@ -56,7 +56,7 @@
     "proxyquire": "^1.8.0",
     "semantic-release": "^25.0.0",
     "should": "~4.0.0",
-    "verifyscript": "0.0.24"
+    "verifyscript": "0.0.26"
   },
   "dependencies": {
     "chokidar": "^3.5.2",
